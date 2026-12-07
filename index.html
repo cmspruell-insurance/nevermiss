@@ -332,6 +332,29 @@ details.nm-more>summary{padding:4px 0}
 details.nm-more .field:first-of-type{margin-top:8px}
 .nm-share-links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .ux-nav{padding-top:5px;padding-bottom:5px}
+/* Apps Pass 2026-12-06 — uniform spacing scale 4/8/12/16/24/32 */
+:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px}
+section{padding:var(--sp-6) 0}
+.duo-main section{padding:var(--sp-5) 0}
+.hero{padding:var(--sp-5) 0 var(--sp-4)}
+.card{padding:var(--sp-5)}
+.railcard{padding:var(--sp-5);margin:var(--sp-5) 0}
+.field{margin-bottom:var(--sp-3)}
+#nm-my-days .nm-due-row{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) 0;border-top:1.5px dashed var(--line);font-size:.97rem;color:#4A3A58}
+#nm-my-days .nm-due-row:first-of-type{border-top:none}
+#nm-my-days .nm-due-when{font-weight:900;color:var(--deep);white-space:nowrap}
+#nm-guide{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:var(--sp-4);max-width:560px;margin:0 auto}
+#nm-guide h3{font-size:1.05rem;margin-bottom:var(--sp-1)}
+#nm-guide p{color:#6B5B78;font-size:.95rem;margin-bottom:var(--sp-3)}
+#nm-guide .nm-guide-row{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center}
+#nm-guide .nm-guide-step{font-size:.78rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#B07E1E;margin-bottom:var(--sp-1)}
+#nm-unlock{position:fixed;inset:0;z-index:10000;background:rgba(46,33,56,.55);display:grid;place-items:center;padding:var(--sp-4)}
+#nm-unlock[hidden]{display:none}
+#nm-unlock .nm-unlock-card{background:var(--paper);border-radius:22px;box-shadow:var(--shadow-lg);padding:var(--sp-5);max-width:440px;width:100%}
+#nm-unlock h3{margin-bottom:var(--sp-2)}
+#nm-unlock p{color:#6B5B78;font-size:.97rem;margin-bottom:var(--sp-3)}
+.gt-crosslink{text-align:center;padding:var(--sp-5) var(--sp-4) var(--sp-6);color:#9788A5;font-size:.88rem}
+.gt-crosslink a{color:var(--deep2);font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
@@ -342,13 +365,34 @@ details.nm-more .field:first-of-type{margin-top:8px}
   <div class="wrap">
     <div class="promise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="15" rx="3" stroke="#E9A23B" stroke-width="2"/><path d="M3.5 10h17" stroke="#E9A23B" stroke-width="2"/><path d="M12 17.2c-2.3-1.8-3.6-2.9-3.6-4.3a2 2 0 0 1 3.6-1.2 2 2 0 0 1 3.6 1.2c0 1.4-1.3 2.5-3.6 4.3z" fill="#D95D6A"/></svg> Set it once. It remembers forever.</div>
     <h1>Never miss <span class="hl">the days that matter.</span></h1>
-    <p class="lede">NeverMiss remembers every birthday, holiday, and family day for the people you choose. On the day, a card or a text goes out in your name — automatically, every year.</p>
+    <p class="lede">NeverMiss remembers your people&rsquo;s birthdays and special days — and sends a card or text in your name on the day, automatically.</p>
     <a class="btn hero-cta" href="#demoCard">Try the demo — see a card write itself</a>
     <p class="hero-join">Already sure? <a data-form-cta href="#signup">Join the list — free</a></p>
     <div style="margin-top:12px;color:#9788A5;font-size:.92rem">Free to join · Free for up to 10 people · Plus $3.99/month · No card required</div>
   </div>
 </section>
 <figure class="art-scene" aria-hidden="true"><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="nmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD9F5"/><stop offset="1" stop-color="#FBF4EA"/></linearGradient><radialGradient id="nmglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="680" height="300" fill="url(#nmsky)"/><g transform="translate(90,44) scale(0.75)" fill="#fff" opacity="0.6"><ellipse cx="0" cy="0" rx="34" ry="15"/><ellipse cx="24" cy="-7" rx="26" ry="18"/><ellipse cx="-25" cy="-5" rx="22" ry="13"/><ellipse cx="2" cy="6" rx="36" ry="11"/></g><g transform="translate(590,50) scale(0.6)" fill="#fff" opacity="0.55"><ellipse cx="0" cy="0" rx="34" ry="15"/><ellipse cx="24" cy="-7" rx="26" ry="18"/><ellipse cx="-25" cy="-5" rx="22" ry="13"/><ellipse cx="2" cy="6" rx="36" ry="11"/></g><rect x="0" y="216" width="680" height="84" fill="#E8C9A0"/><rect x="0" y="216" width="680" height="10" fill="#D9AE76"/><rect x="0" y="206" width="680" height="12" fill="#B98A54"/><g transform="translate(120,96)"><rect x="0" y="0" width="62" height="112" rx="7" fill="#FFFDF8" stroke="#EBDFCE" stroke-width="2"/><rect x="0" y="0" width="62" height="14" rx="7" fill="#D95D6A"/><path d="M0 10C-9 2-13-1.6-13-6.6-13-10.4-10-13-6.8-13-4.4-13-1.6-11.6 0-9.4 1.6-11.6 4.4-13 6.8-13 10-13 13-10.4 13-6.6 13-1.6 9 2 0 10z" fill="#D95D6A" transform="translate(30,48) scale(1.15)"/></g><g transform="translate(196,84)"><rect x="0" y="0" width="62" height="124" rx="7" fill="#FFFDF8" stroke="#EBDFCE" stroke-width="2"/><rect x="0" y="0" width="62" height="14" rx="7" fill="#E9A23B"/><g transform="translate(31,52)"><rect x="-14" y="8" width="28" height="18" rx="3" fill="#E9A23B"/><rect x="-9" y="-2" width="18" height="12" rx="3" fill="#D95D6A"/><rect x="-1.6" y="-12" width="3.2" height="9" fill="#43235C"/><circle cx="0" cy="-14" r="3" fill="#F2C14E"/></g></g><g transform="translate(272,96)"><rect x="0" y="0" width="62" height="112" rx="7" fill="#FFFDF8" stroke="#EBDFCE" stroke-width="2"/><rect x="0" y="0" width="62" height="14" rx="7" fill="#43235C"/><path transform="translate(31,50) scale(1.5)" fill="#E9A23B" d="M0-10 L2.4-2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4-2.4 Z"/></g><g transform="translate(356,96)"><rect x="0" y="0" width="66" height="112" rx="8" fill="#43235C"/><rect x="8" y="10" width="50" height="16" rx="4" fill="#E9A23B"/><text x="33" y="22" font-size="11" fill="#2E2138" text-anchor="middle" font-weight="800" font-family="inherit">DEC</text><text x="33" y="66" font-size="34" fill="#fff" text-anchor="middle" font-weight="800" font-family="inherit">12</text><rect x="12" y="80" width="42" height="7" rx="3.5" fill="#5B3480"/><rect x="18" y="93" width="30" height="7" rx="3.5" fill="#5B3480"/></g><g transform="translate(448,150)"><rect x="0" y="16" width="58" height="42" rx="5" fill="#3E7C59"/><rect x="-5" y="2" width="68" height="16" rx="5" fill="#2F6247"/><rect x="24" y="2" width="10" height="56" fill="#E9A23B"/><path d="M29 2C19 2 16-2 16-6c0-3.4 2.8-5.5 6-5.5C26-11.5 29-6 29 2zm0 0c10 0 13-4 13-8 0-3.4-2.8-5.5-6-5.5C32-11.5 29-6 29 2z" fill="#E9A23B"/></g><g transform="translate(548,128)"><path d="M-16 80 L-9 34 h18 L16 80z" fill="#5B3480"/><path d="M0 36 C-2 18-12 8-24 2 M0 36 C0 16 6 4 16-4 M0 36 C-8 22-20 16-30 16" stroke="#3E7C59" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-26" cy="0" r="9" fill="#D95D6A"/><circle cx="18" cy="-6" r="9" fill="#E9A23B"/><circle cx="-32" cy="14" r="7" fill="#E9A23B"/></g><path transform="translate(70,150) scale(0.7)" fill="#E9A23B" d="M0-10 L2.4-2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4-2.4 Z"/><path transform="translate(618,96) scale(0.6)" fill="#E9A23B" d="M0-10 L2.4-2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4-2.4 Z"/></svg></figure>
+
+<section class="sec-tight" id="nm-my-days-sec" aria-label="Your days">
+  <div class="wrap">
+    <div class="card" id="nm-my-days">
+      <h3 style="margin-bottom:.15em">Your days — what&rsquo;s coming up</h3>
+      <p style="color:#9788A5;font-size:.92rem;margin-bottom:10px">The next days NeverMiss is watching for you, soonest first. This list lives on this device.</p>
+      <div id="nm-due-list" aria-live="polite"></div>
+      <form id="nm-add-form" style="margin-top:14px" autocomplete="off">
+        <div class="field"><label for="nm-p-name">Person&rsquo;s name</label>
+        <input id="nm-p-name" type="text" maxlength="60" placeholder="e.g. Mom" style="width:100%;font:inherit;font-weight:700;color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px"></div>
+        <div class="field"><label for="nm-p-date">Their day</label>
+        <input id="nm-p-date" type="date" style="width:100%;font:inherit;font-weight:700;color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px"></div>
+        <div class="field"><label for="nm-p-occ">Occasion</label>
+        <select id="nm-p-occ"><option>Birthday</option><option>Anniversary</option><option>Custom day</option></select></div>
+        <button type="submit" class="btn" id="nm-p-add" style="padding:12px 26px;font-size:1rem">Add this person</button>
+        <p id="nm-p-count" style="color:#9788A5;font-size:.88rem;margin-top:10px" aria-live="polite"></p>
+      </form>
+      <p style="margin-top:10px;font-size:.88rem"><button type="button" id="nm-guide-replay" style="background:none;border:none;font:inherit;font-weight:800;color:var(--deep2);cursor:pointer;padding:0;text-decoration:underline">Replay the quick tour</button></p>
+    </div>
+  </div>
+</section>
 
 <div class="wrap">
 <div class="duo">
@@ -1648,6 +1692,151 @@ fileEl.addEventListener('change',function(){
   }).catch(function(){ statusEl.textContent='That file couldn\u2019t be read as audio here \u2014 your original is unchanged.'; if(ctx.close) ctx.close(); });
 });
 window.__nmVoiceTrim={ product:'nevermiss', features:{ trimBounds:trimBounds, encodeWav:encodeWav } };
+})();
+</script>
+
+<div id="nm-guide" hidden role="dialog" aria-label="NeverMiss quick tour">
+  <div class="nm-guide-step" id="nm-guide-step">Step 1 of 3</div>
+  <h3 id="nm-guide-title">See a card write itself</h3>
+  <p id="nm-guide-body">Pick a person and a day in the demo — NeverMiss writes the card for you, in your name.</p>
+  <div class="nm-guide-row">
+    <button type="button" class="btn" id="nm-guide-next" style="padding:11px 22px;font-size:.98rem">Show me</button>
+    <button type="button" id="nm-guide-skip" style="background:none;border:none;font:inherit;font-weight:800;color:#9788A5;cursor:pointer">Skip the tour</button>
+  </div>
+</div>
+
+<div id="nm-unlock" hidden role="dialog" aria-modal="true" aria-label="Free plan full">
+  <div class="nm-unlock-card">
+    <h3>That&rsquo;s 10 people — your free plan is full</h3>
+    <p><b>Plus — $3.99/month</b> — adds unlimited people, texts both ways, your own photos on the cards, fully custom messages, gift cards tucked inside any card, and group cards the whole family signs. The free plan stays free, and no card is required to join it.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" id="nm-unlock-plus" style="padding:12px 24px;font-size:1rem" href="#ux-price">Go Plus — $3.99/month</a>
+      <button type="button" class="btn ghost" id="nm-unlock-dismiss" style="padding:12px 24px;font-size:1rem">Not now</button>
+    </div>
+  </div>
+</div>
+
+<footer class="gt-crosslink">More from GoldTouch Studio · <a href="https://apps.goldtouchstudio.com">See all apps</a></footer>
+
+<script id="apps-pass-nevermiss">
+/* Apps Pass 2026-12-06 — Your days list, guided first use, Plus-gate
+   unlock moment. New keys only: nevermiss.people.v1 (the user's own
+   people, on-device) and nevermiss.guide.v1 (tour flag). No existing
+   key is renamed or touched. */
+(function(){
+  "use strict";
+  var PKEY="nevermiss.people.v1", GKEY="nevermiss.guide.v1", FREE=10;
+  function loadPeople(){ try{ var p=JSON.parse(localStorage.getItem(PKEY)||"[]"); return Array.isArray(p)?p:[]; }catch(e){ return []; } }
+  function savePeople(p){ try{ localStorage.setItem(PKEY, JSON.stringify(p)); }catch(e){} }
+  function nextOcc(md){ /* md = 'YYYY-MM-DD' */
+    var parts=md.split("-"); if(parts.length<3) return null;
+    var now=new Date(); now.setHours(0,0,0,0);
+    var m=+parts[1], d=+parts[2];
+    var cand=new Date(now.getFullYear(), m-1, d);
+    if(cand<now) cand=new Date(now.getFullYear()+1, m-1, d);
+    return cand;
+  }
+  function fmtWhen(dt){
+    var now=new Date(); now.setHours(0,0,0,0);
+    var days=Math.round((dt-now)/86400000);
+    var label=dt.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+    if(days===0) return "Today · "+label;
+    if(days===1) return "Tomorrow · "+label;
+    return "In "+days+" days · "+label;
+  }
+  var HOLIDAYS=[
+    {name:"New Year’s Day", md:"01-01"}, {name:"Valentine’s Day", md:"02-14"},
+    {name:"Halloween", md:"10-31"}, {name:"Christmas Day", md:"12-25"}
+  ];
+  function renderDue(){
+    var host=document.getElementById("nm-due-list"); if(!host) return;
+    var people=loadPeople(), rows=[];
+    people.forEach(function(p){ var dt=nextOcc(p.date); if(dt) rows.push({who:p.name+"’s "+(p.occ||"Birthday"), dt:dt, own:true}); });
+    if(!rows.length){
+      HOLIDAYS.forEach(function(h){ var dt=nextOcc("2000-"+h.md); if(dt) rows.push({who:h.name, dt:dt, own:false}); });
+    }
+    rows.sort(function(a,b){ return a.dt-b.dt; });
+    rows=rows.slice(0,4);
+    if(!people.length){
+      host.innerHTML='<p style="color:#6B5B78;font-size:.95rem;margin-bottom:6px">No people yet — add your first person below and their day shows up here. Coming up for everyone:</p>'+
+        rows.map(function(r){ return '<div class="nm-due-row"><span>'+r.who+'</span><span class="nm-due-when">'+fmtWhen(r.dt)+'</span></div>'; }).join("");
+    } else {
+      host.innerHTML=rows.map(function(r){ return '<div class="nm-due-row"><span>'+r.who.replace(/</g,"&lt;")+'</span><span class="nm-due-when">'+fmtWhen(r.dt)+'</span></div>'; }).join("");
+    }
+    var c=document.getElementById("nm-p-count");
+    if(c) c.textContent = people.length ? (people.length+" of "+FREE+" free people added on this device."+(people.length>=FREE?" Your free plan is full — Plus adds unlimited people.":"")) : "Free plan: up to "+FREE+" people. No card required.";
+  }
+  var unlockShown=false;
+  try{ unlockShown=sessionStorage.getItem("nevermiss.unlockShown.v1")==="1"; }catch(e){}
+  function showUnlock(){
+    var u=document.getElementById("nm-unlock"); if(!u) return;
+    if(unlockShown){ var c=document.getElementById("nm-p-count"); if(c) c.textContent="Your free plan is full (10 people). Plus adds unlimited people — see Pricing below."; return; }
+    unlockShown=true;
+    try{ sessionStorage.setItem("nevermiss.unlockShown.v1","1"); }catch(e){}
+    u.hidden=false;
+  }
+  /* The unlock button reuses the EXISTING Go Plus anchor's href —
+     no second copy of the Stripe URL is written into the page. */
+  var up=document.getElementById("nm-unlock-plus");
+  if(up){ var anchors=document.querySelectorAll("a"); for(var i=0;i<anchors.length;i++){ if(anchors[i]!==up && /Go Plus/.test(anchors[i].textContent||"") && /buy\.stripe\.com/.test(anchors[i].href)){ up.href=anchors[i].href; break; } } }
+  var dis=document.getElementById("nm-unlock-dismiss");
+  if(dis) dis.addEventListener("click", function(){ document.getElementById("nm-unlock").hidden=true; });
+  var form=document.getElementById("nm-add-form");
+  if(form) form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name=(document.getElementById("nm-p-name").value||"").trim();
+    var date=document.getElementById("nm-p-date").value||"";
+    var occ=document.getElementById("nm-p-occ").value||"Birthday";
+    if(!name||!date){ var c=document.getElementById("nm-p-count"); if(c) c.textContent="Add a name and a date — that’s all NeverMiss needs."; return; }
+    var people=loadPeople();
+    if(people.length>=FREE){ showUnlock(); return; }
+    people.push({name:name, date:date, occ:occ});
+    savePeople(people);
+    document.getElementById("nm-p-name").value=""; document.getElementById("nm-p-date").value="";
+    renderDue();
+    if(window.__nmGuideOnPersonAdded) window.__nmGuideOnPersonAdded(name);
+  });
+  renderDue();
+
+  /* ---- Guided first use: 3 steps, skip any time, replayable ---- */
+  var guide=document.getElementById("nm-guide"), step=0, active=false;
+  var STEPS=[
+    {t:"See a card write itself", b:"Pick a person and a day in the demo — NeverMiss writes the card for you, in your name.", btn:"Show me", go:function(){ var d=document.getElementById("demoCard"); if(d) d.scrollIntoView({behavior:"smooth",block:"center"}); }},
+    {t:"That’s what your people get", b:"On the morning of the day, that card or text goes out in your name — every year, no remembering on your part.", btn:"Next: add your first person", go:function(){ var s=document.getElementById("nm-my-days"); if(s) s.scrollIntoView({behavior:"smooth",block:"center"}); }},
+    {t:"Add the day you always forget", b:"One name, one date — use the form right here in Your days. That person is covered from now on.", btn:"Go to the form", go:function(){ var s=document.getElementById("nm-my-days"); if(s) s.scrollIntoView({behavior:"smooth",block:"center"}); var n=document.getElementById("nm-p-name"); if(n) n.focus(); }}
+  ];
+  function guideDone(){ try{ localStorage.setItem(GKEY,"1"); }catch(e){} active=false; if(guide) guide.hidden=true; }
+  function showStep(i){
+    step=i; active=true;
+    document.getElementById("nm-guide-step").textContent="Step "+(i+1)+" of 3";
+    document.getElementById("nm-guide-title").textContent=STEPS[i].t;
+    document.getElementById("nm-guide-body").textContent=STEPS[i].b;
+    document.getElementById("nm-guide-next").textContent=STEPS[i].btn;
+    guide.hidden=false;
+  }
+  var nextBtn=document.getElementById("nm-guide-next"), finished=false;
+  if(nextBtn) nextBtn.addEventListener("click", function(){
+    if(finished){ guideDone(); return; }
+    var s=STEPS[step]; if(s&&s.go) s.go();
+    if(step<2) showStep(step+1);
+    else { finished=true; nextBtn.textContent="I’ll add later — close tour"; document.getElementById("nm-guide-body").textContent="Use the form in Your days — when your first person is added, you’re done. This tour is under Replay the quick tour any time."; }
+  });
+  var skipBtn=document.getElementById("nm-guide-skip");
+  if(skipBtn) skipBtn.addEventListener("click", guideDone);
+  window.__nmGuideOnPersonAdded=function(name){
+    if(!active) return;
+    document.getElementById("nm-guide-step").textContent="Done";
+    document.getElementById("nm-guide-title").textContent="That’s it — "+name+" is covered";
+    document.getElementById("nm-guide-body").textContent="Their day is in Your days above, and NeverMiss has it from here. You can close this tour.";
+    document.getElementById("nm-guide-next").textContent="Close";
+    guide.hidden=false;
+    finished=true;
+  };
+  var replay=document.getElementById("nm-guide-replay");
+  if(replay) replay.addEventListener("click", function(){ showStep(0); });
+  var seen=false;
+  try{ seen=localStorage.getItem(GKEY)==="1"; }catch(e){}
+  if(!seen && guide) showStep(0);
 })();
 </script>
 </body>
