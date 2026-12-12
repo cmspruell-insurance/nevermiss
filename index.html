@@ -1151,7 +1151,7 @@ if (window.FORM_URL) {
       prev.innerHTML = '<div class="bubble">' + bodyT + giftHtml + voiceHtml + callHtml + '<div class="sentfoot">' + FOOT + '</div></div>';
     }
     var pv = document.getElementById("pvCall");
-    if (pv) { pv.addEventListener("click", function () { document.getElementById("pvCallNote").hidden = false; }); }
+    if (pv) { pv.addEventListener("click", function () { var n = document.getElementById("pvCallNote"); if (n) n.hidden = false; }); }
     /* Readability check: a sender-side large-type, high-contrast rendering of the
        exact same composed card. Preview only — render() never writes back to the
        card state, so what sends is unchanged unless the sender edits it. */
