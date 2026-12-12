@@ -2084,5 +2084,109 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+
+<!-- DEC12 nevermiss: Paper-Cut Card Opening (additive only, SENDER-side preview only) -->
+<style id="dec12-style-nevermiss">
+.dec12nm{margin-top:16px;border-top:1.5px dashed #EBDFCE;padding-top:14px;text-align:left}
+.dec12nm h4{margin:0 0 4px;color:#43235C;font-size:1.05rem}
+.dec12nm p{margin:0 0 10px}
+.dec12nm-stage{position:relative;max-width:420px;margin:10px auto;aspect-ratio:4/3;perspective:700px}
+.dec12nm-layer{position:absolute;inset:0;border-radius:10px;box-shadow:0 3px 10px rgba(67,35,92,.18)}
+.dec12nm-card{z-index:1;background:linear-gradient(170deg,#FFFDF6,#FFF3DC);border:1.5px solid #E9D9B8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;transform:translateY(14%) scale(.96);transition:transform .45s steps(5,end) .58s,box-shadow .45s steps(5,end) .58s}
+.dec12nm-card .dec12nm-heart{font-size:2rem;line-height:1}
+.dec12nm-cardline{font-family:"Segoe Script","Bradley Hand",cursive;font-size:1.25rem;color:#43235C;min-height:1.5em}
+.dec12nm-cardsub{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B07E1E}
+.dec12nm-liner{z-index:2;background:repeating-linear-gradient(45deg,#FFE3EE 0 14px,#FFC53D 14px 20px,#FFF9EF 20px 34px);border:1.5px solid rgba(176,126,30,.35);transform:translateY(6%) scale(.98);transition:transform .38s steps(4,end) .3s,opacity .38s steps(4,end) .3s}
+.dec12nm-flap{z-index:3;height:54%;bottom:auto;background:linear-gradient(180deg,#F7E8C9,#EBD29A);border:1.5px solid rgba(176,126,30,.45);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;display:flex;justify-content:center;padding-top:12px;transition:transform .38s steps(3,end) 0s,opacity .38s steps(3,end) 0s}
+.dec12nm-flap span{font-weight:900;color:#7A5410;font-size:.85rem;letter-spacing:.04em}
+.dec12nm-stage.dec12nm-open .dec12nm-flap{transform:rotateX(-104deg) translateY(-8px);opacity:.9}
+.dec12nm-stage.dec12nm-open .dec12nm-liner{transform:translateY(-4%) scale(1.02) rotate(-1deg)}
+.dec12nm-stage.dec12nm-open .dec12nm-card{transform:translateY(-10%) scale(1.02) rotate(.6deg);box-shadow:0 16px 30px rgba(67,35,92,.28)}
+.dec12nm-snap{position:absolute;left:50%;top:44%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #E9A23B;opacity:0;pointer-events:none;z-index:4}
+.dec12nm-stage.dec12nm-snapped .dec12nm-snap{animation:dec12nmSnap .32s steps(2,end) .92s both}
+@keyframes dec12nmSnap{0%{opacity:0;transform:scale(.45)}55%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.dec12nm-btn{font:inherit;font-weight:900;border:none;background:#43235C;color:#fff;border-radius:999px;padding:13px 22px;cursor:pointer;min-height:48px}
+.dec12nm [role=status]{font-weight:700;min-height:1.3em;margin-top:10px}
+@media (prefers-reduced-motion: reduce){.dec12nm-flap,.dec12nm-liner,.dec12nm-card{transition:none!important}.dec12nm-stage.dec12nm-snapped .dec12nm-snap{animation:none!important}}
+</style>
+<script id="dec12-script-nevermiss">
+(function(){
+"use strict";
+if(window.__dec12nevermiss) return;
+/* DEC12 NeverMiss #13 — Paper-Cut Card Opening.
+   Inside the existing SENDER-side seal-preview panel (#bv-nevermiss-panel),
+   a small paper envelope made of three stacked layers — flap, liner, card —
+   unfolds in sequence with stepped, tactile CSS motion and a soft visual
+   snap, so the card feels handmade before it is sent. Replayable (open,
+   fold closed, open again). Reduced-motion: transitions/animations are
+   disabled by the CSS above and the layers settle straight into place.
+   No sound is added: NeverMiss uses the Web Audio API only to decode and
+   trim the sender's own voice note, never for interface sounds, so there
+   is no UI sound design here to match.
+   Sender-side only, purely presentational: no localStorage key, nothing
+   recipient-facing is added or changed, and no existing handler is touched. */
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(id){return document.getElementById(id);}
+function build(){
+  var sec=$("bv-nevermiss-panel"); if(!sec) return false;
+  if($("dec12nmPanel")) return true;
+  var host=document.createElement("div");
+  host.className="dec12nm"; host.id="dec12nmPanel"; host.setAttribute("data-dec12","paper-cut-opening");
+  host.innerHTML='<h4>\u2702\uFE0F Paper-cut opening \u2014 feel the card open</h4>'
+   +'<p>Three layers of paper \u2014 flap, liner and card \u2014 unfold one after another with a soft snap, the way a handmade card opens. This is your sender-side preview only: nothing here is shown to, or sent to, the person receiving your card.</p>'
+   +'<div class="dec12nm-stage" id="dec12nmStage" data-dec12nm-state="closed">'
+   +'<div class="dec12nm-layer dec12nm-card"><div class="dec12nm-heart" aria-hidden="true">\u2764\uFE0F</div><div class="dec12nm-cardline" id="dec12nmCardLine"></div><div class="dec12nm-cardsub">Cut, folded &amp; opened by hand \u2014 in preview</div></div>'
+   +'<div class="dec12nm-layer dec12nm-liner" aria-hidden="true"></div>'
+   +'<div class="dec12nm-layer dec12nm-flap" aria-hidden="true"><span id="dec12nmFlapLabel">For you</span></div>'
+   +'<div class="dec12nm-snap" aria-hidden="true"></div>'
+   +'</div>'
+   +'<button type="button" class="dec12nm-btn" id="dec12nmToggle">\u2702\uFE0F Open the paper card</button>'
+   +'<p id="dec12nmStatus" role="status"></p>';
+  var pm=$("nm-photo-mode");
+  if(pm) sec.insertBefore(host,pm); else sec.appendChild(host);
+  syncLabels();
+  $("dec12nmToggle").addEventListener("click",toggle);
+  var inp=$("bv-line-input");
+  if(inp) inp.addEventListener("input",syncLabels);
+  var ps=$("dPerson");
+  if(ps) ps.addEventListener("change",syncLabels);
+  return true;
+}
+function syncLabels(){
+  var line=$("dec12nmCardLine");
+  if(line){ var inp=$("bv-line-input"); var t=inp?inp.value.trim():""; line.textContent=t||"Thinking of you \u2014 always."; }
+  var fl=$("dec12nmFlapLabel"), ps=$("dPerson");
+  if(fl&&ps&&ps.selectedOptions&&ps.selectedOptions[0]) fl.textContent="For "+ps.selectedOptions[0].textContent.trim();
+}
+function isOpen(){ var st=$("dec12nmStage"); return !!(st&&st.classList.contains("dec12nm-open")); }
+function open(){
+  var st=$("dec12nmStage"); if(!st) return false;
+  syncLabels();
+  st.classList.remove("dec12nm-open","dec12nm-snapped"); void st.offsetWidth;
+  st.classList.add("dec12nm-open","dec12nm-snapped");
+  st.setAttribute("data-dec12nm-state","open");
+  var b=$("dec12nmToggle"); if(b) b.textContent="\u2702\uFE0F Fold it closed";
+  var s=$("dec12nmStatus");
+  if(s) s.textContent=RM
+    ? "Opened \u2014 flap, liner and card in place (reduced motion is on, so the layers settled straight into place). Sender-side preview only."
+    : "Snap \u2014 flap first, then the liner, then the card rises. That is the handmade moment your card is approved with. Sender-side preview only.";
+  return true;
+}
+function close(){
+  var st=$("dec12nmStage"); if(!st) return false;
+  st.classList.remove("dec12nm-open","dec12nm-snapped");
+  st.setAttribute("data-dec12nm-state","closed");
+  var b=$("dec12nmToggle"); if(b) b.textContent="\u2702\uFE0F Open the paper card";
+  var s=$("dec12nmStatus"); if(s) s.textContent="Folded closed \u2014 open it again any time to replay the paper-cut opening.";
+  return true;
+}
+function toggle(){ return isOpen()?close():open(); }
+function init(){ build(); }
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+window.__dec12nevermiss={product:"nevermiss",marker:"dec12-paper-cut",key:null,open:open,close:close,toggle:toggle,isOpen:isOpen,syncLabels:syncLabels,reducedMotion:RM};
+})();
+</script>
+<!-- /DEC12 nevermiss -->
+
 </body>
 </html>
